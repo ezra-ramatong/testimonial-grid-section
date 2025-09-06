@@ -1,0 +1,7 @@
+@layer base {
+  body {
+    background-color: var(--color-grey-50);
+    font-family: var(--font-barlow);
+    line-height: 1.5;
+  }
+}

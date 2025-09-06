@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import avatarDaniel from "@assets/image-daniel.jpg";
+import avatarKira from "@assets/image-kira.jpg";
+import avatarJonathan from "@assets/image-jonathan.jpg";
+import avatarJeanette from "@assets/image-jeanette.jpg";
+import avatarPatrick from "@assets/image-patrick.jpg";
+
+const { testimonial } = Astro.props;
+
+const avatarMap = {
+  daniel: avatarDaniel,
+  kira: avatarKira,
+  jonathan: avatarJonathan,
+  jeanette: avatarJeanette,
+  patrick: avatarPatrick,
+};
+
+const avatarSrc = avatarMap[testimonial.avatarId as keyof typeof avatarMap];
+
+const cardThemes = {
+  purple: "bg-purple-500 text-white",
+  grey: "bg-grey-400 text-white",
+  white: "bg-white text-grey-400",
+  black: "bg-black text-grey-100",
+};
+
+const cardTheme = cardThemes[testimonial.cardTheme as keyof typeof cardThemes];
+---
+
+<article class=`p6 ${cardTheme}`>
+  <div class="cluster">
+    <Image src={avatarSrc} alt={testimonial.author} />
+    <div class="flow">
+      <span>{testimonial.author}</span>
+      <span>{testimonial.status}</span>
+    </div>
+  </div>
+</article>

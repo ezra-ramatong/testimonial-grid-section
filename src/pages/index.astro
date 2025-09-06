@@ -1,0 +1,13 @@
+---
+import TestimonialCard from "@components/TestimonialCard.astro";
+import testimonials from "@data/testimonials.json";
+import BaseLayout from "@layouts/BaseLayout.astro";
+const title = "Testimonial Grid Section";
+const testimonial = testimonials[3];
+---
+
+<BaseLayout title={title}>
+  <main class="">
+    <TestimonialCard testimonial={testimonial} />
+  </main>
+</BaseLayout>
