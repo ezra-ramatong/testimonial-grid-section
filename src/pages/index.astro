@@ -3,11 +3,45 @@ import TestimonialCard from "@components/TestimonialCard.astro";
 import testimonials from "@data/testimonials.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 const title = "Testimonial Grid Section";
-const testimonial = testimonials[3];
 ---
 
 <BaseLayout title={title}>
-  <main class="">
-    <TestimonialCard testimonial={testimonial} />
+  <main class="center lg:py-[230px]">
+    <section>
+      <h1 class="sr-only">Testimonials</h1>
+      <ul class="grid gap-8 lg:gap-y-6 lg:grid-cols-4 lg:grid-rows-2">
+        {
+          testimonials.map((testimonial) => (
+            <li>
+              <TestimonialCard testimonial={testimonial} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </main>
 </BaseLayout>
+
+<style>
+  @media (width >= 1024px) {
+    li:nth-child(1) {
+      text-wrap-style: balance;
+      grid-column: span 2;
+    }
+
+    li:nth-child(3) {
+      grid-row: 2;
+    }
+
+    li:nth-child(4) {
+      grid-row: 2;
+      grid-column: 2 / span 2;
+    }
+
+    li:nth-child(5) {
+      grid-row: 1 / span 2;
+      grid-column: 4;
+      color: var(--color-grey-500);
+    }
+  }
+</style>

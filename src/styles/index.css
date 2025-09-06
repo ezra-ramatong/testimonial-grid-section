@@ -12,3 +12,5 @@
 /* Compositions */
 @import "./compositions/flow.css";
 @import "./compositions/cluster.css";
+@import "./compositions/center.css";
+@import "./compositions/tiles.css";

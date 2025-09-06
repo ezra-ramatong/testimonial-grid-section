@@ -14,4 +14,6 @@
   --color-grey-500: hsl(217, 19%, 35%);
   --color-dark-blue: hsl(219, 29%, 14%);
   --color-black: hsl(0, 0%, 7%);
+
+  --shadow-3xl: 45px 60px 40px rgba(0, 0, 0, 0.2);
 }

@@ -5,6 +5,7 @@ import avatarKira from "@assets/image-kira.jpg";
 import avatarJonathan from "@assets/image-jonathan.jpg";
 import avatarJeanette from "@assets/image-jeanette.jpg";
 import avatarPatrick from "@assets/image-patrick.jpg";
+import { cn } from "@lib/utils";
 
 const { testimonial } = Astro.props;
 
@@ -20,20 +21,64 @@ const avatarSrc = avatarMap[testimonial.avatarId as keyof typeof avatarMap];
 
 const cardThemes = {
   purple: "bg-purple-500 text-white",
-  grey: "bg-grey-400 text-white",
+  grey: "bg-grey-500 text-white",
   white: "bg-white text-grey-400",
-  black: "bg-black text-grey-100",
+  black: "bg-dark-blue text-grey-100",
 };
 
 const cardTheme = cardThemes[testimonial.cardTheme as keyof typeof cardThemes];
 ---
 
-<article class=`p6 ${cardTheme}`>
-  <div class="cluster">
-    <Image src={avatarSrc} alt={testimonial.author} />
-    <div class="flow">
-      <span>{testimonial.author}</span>
-      <span>{testimonial.status}</span>
+<article
+  class={cn(
+    "flow px-[31px] py-8 gap-3.5 rounded-lg shadow-3xl",
+    cardTheme,
+    testimonial.cardTheme === "purple" && "bg-quote",
+  )}
+>
+  <div class="cluster items-center leading-tight">
+    <Image
+      class={cn(
+        "rounded-full w-[28px] ",
+        testimonial.border && "w-[31px] border-purple-300 border-2",
+      )}
+      src={avatarSrc}
+      alt={testimonial.author}
+    />
+    <div class="flow gap-0">
+      <span
+        class={cn(
+          "font-medium",
+          testimonial.cardTheme === "white" && "text-grey-500",
+        )}>{testimonial.author}</span
+      >
+      <span class="text-xs tracking-tight">{testimonial.status}</span>
     </div>
   </div>
+  <div class="flow">
+    <blockquote class="font-semibold text-xl [line-height:1.2]">
+      {testimonial.quoteShort}
+    </blockquote>
+    <p
+      class={cn(
+        "leading-snug",
+        testimonial.cardTheme === "white" && "font-medium",
+      )}
+    >
+      &OpenCurlyDoubleQuote; {testimonial.quoteFull} &CloseCurlyDoubleQuote;
+    </p>
+  </div>
 </article>
+
+<style>
+  .bg-quote {
+    background: var(--color-purple-500);
+  }
+  @media (width >= 768px) {
+    .bg-quote {
+      background: url("/bg-pattern-quotation.svg"), var(--color-purple-500);
+      background-position: top right 14%;
+      background-repeat: no-repeat;
+    }
+  }
+</style>
